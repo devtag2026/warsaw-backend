@@ -100,6 +100,10 @@ module.exports = {
 			// Column names will be underscored.
 			underscored: true,
 		},
+		ssl: {
+			require: true,
+			rejectUnauthorized: false, // Important for Neon
+		},
 	},
 	email: {
 		smtp: {

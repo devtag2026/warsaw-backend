@@ -4,18 +4,15 @@ const logger = require('./logger');
 
 let client;
 
-(async function name() {
-	client = new Client(config.sqlDB);
+(async function initPostgres() {
 	try {
+		client = new Client(config.sqlDB);
 		await client.connect();
-		logger.info('Connect to postgress sucessfully');
-		return client;
+		logger.info('Connected to PostgreSQL successfully');
 	} catch (error) {
-		logger.error('Connect to postgress error');
+		logger.error('Failed to connect to PostgreSQL:', error);
 		process.exit(1);
 	}
 })();
 
-module.exports = {
-	postgres: client,
-};
+module.exports = { postgres: client };

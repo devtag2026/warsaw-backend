@@ -11,15 +11,22 @@ const basename = path.basename(module.filename);
 const db = {};
 
 const sequelize = new Sequelize(
-	config.sqlDB.database,
-	config.sqlDB.user,
-	config.sqlDB.password,
-	{
-		...config.sqlDB,
-		logging: false,
-	}
+  process.env.SQL_DATABASE_NAME,
+  process.env.SQL_USERNAME,
+  process.env.SQL_PASSWORD,
+  {
+    host: process.env.SQL_HOST,
+    dialect: 'postgres',
+    port: process.env.SQL_PORT,
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false, // important for Neon
+      },
+    },
+    logging: false, // optional
+  }
 );
-
 fs.readdirSync(__dirname)
 	.filter(
 		(file) =>

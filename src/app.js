@@ -43,7 +43,7 @@ app.options('*', cors());
 app.use(cookieParser());
 
 // jwt authentication
-app.use(jwt());
+//app.use(jwt());
 
 // connect to postgres database
 app.use((req, _, next) => {

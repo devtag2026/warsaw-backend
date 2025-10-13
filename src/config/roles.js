@@ -8,8 +8,9 @@ const roleIds = {
 };
 
 const resources = {
-	USERINFO: 'user',
 	ROLE: 'role',
+	USERINFO: 'userinfo',
+	PRODUCT: 'product',
 };
 
 const grantsObject = {
